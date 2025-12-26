@@ -1,0 +1,310 @@
+/* --- ESTILOS GENERALES --- */
+body, html {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: #000;
+  overflow-y: auto;
+  font-family: 'Arial', sans-serif;
+}
+
+/* Lienzo de animación */
+#pinkboard {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* --- TEXTO --- */
+.texto-corazon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-family: 'Arial', sans-serif;
+  font-size: 2em;
+  text-align: center;
+  z-index: 2;
+  width: 80%;
+  max-width: 600px;
+}
+
+/* --- ANIMACIONES --- */
+@keyframes cambioColorTexto {
+  0% { color: white; }
+  50% { color: #ff69b4; }
+  100% { color: white; }
+}
+
+.animacion-texto {
+  animation: cambioColorTexto 3s infinite ease-in-out;
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+}
+
+@keyframes cambiarColor {
+  0% { color: white; }
+  100% { color: #ff69b4; }
+}
+
+.texto-corazon-cambia {
+  animation: cambiarColor 3s infinite alternate ease-in-out;
+  font-size: 1.8em;
+  font-weight: bold;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+/* --- CARRUSELES --- */
+.carrusel-imagenes-izquierda {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  width: 350px;
+  height: 250px;
+  border-radius: 15px;
+  overflow: hidden;
+  z-index: 3;
+  box-shadow: 0 0 20px rgba(255, 105, 180, 0.8);
+  border: 3px solid #ff69b4;
+  background-color: rgba(0, 0, 0, 0.8);
+  padding: 5px;
+  box-sizing: border-box;
+}
+
+.carrusel-imagenes-derecha {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 350px;
+  height: 250px;
+  border-radius: 15px;
+  overflow: hidden;
+  z-index: 3;
+  box-shadow: 0 0 20px rgba(255, 105, 180, 0.8);
+  border: 3px solid #ff69b4;
+  background-color: rgba(0, 0, 0, 0.8);
+  padding: 5px;
+  box-sizing: border-box;
+}
+
+.slide, .slide-derecha {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 0.8s ease-in-out;
+  background-color: white;
+  border-radius: 10px;
+  padding: 5px;
+  box-sizing: border-box;
+}
+
+.slide.active, .slide-derecha.active {
+  opacity: 1;
+}
+
+/* Ajustes para la imagen fija */
+.imagen-fija-izquierda {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  max-width: 350px;
+  max-height: 250px;
+  border-radius: 15px;
+  z-index: 3;
+  box-shadow: 0 0 20px rgba(255, 105, 180, 0.8);
+  border: 3px solid #ff69b4;
+  background-color: white;
+  padding: 5px;
+  object-fit: contain;
+}
+
+/* Ajustes responsivos */
+@media (max-width: 900px) {
+  .carrusel-imagenes-izquierda,
+  .carrusel-imagenes-derecha {
+    width: 280px;
+    height: 200px;
+  }
+  
+  .imagen-fija-izquierda {
+    max-width: 280px;
+    max-height: 200px;
+  }
+}
+
+/* --- IMÁGENES FIJAS --- */
+.imagen-fija-derecha {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  max-width: 350px;
+  max-height: 250px;
+  border-radius: 15px;
+  z-index: 3;
+  box-shadow: 0 0 20px rgba(255, 105, 180, 0.8);
+  border: 3px solid #ff69b4;
+  background-color: white;
+  padding: 5px;
+  object-fit: contain;
+}
+
+/* Ajustes responsivos */
+@media (max-width: 900px) {
+  .imagen-fija-derecha {
+    max-width: 280px;
+    max-height: 200px;
+  }
+}
+
+/* --- BOTONES --- */
+.boton-inicio, .boton-inicio-abajo {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 25px;
+  background: linear-gradient(45deg, #ff69b4, #ff1493);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  font-size: 1em;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 10;
+  text-decoration: none;
+  box-shadow: 0 4px 15px rgba(255, 105, 180, 0.4);
+  transition: all 0.3s ease;
+  text-align: center;
+  min-width: 150px;
+}
+
+.boton-inicio {
+  bottom: 30px;
+}
+
+.boton-inicio-abajo {
+  bottom: 30px;
+}
+
+.boton-inicio:hover, .boton-inicio-abajo:hover {
+  transform: translateX(-50%) scale(1.05);
+  box-shadow: 0 6px 20px rgba(255, 105, 180, 0.6);
+  background: linear-gradient(45deg, #ff1493, #ff69b4);
+}
+
+.boton-siguiente {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  padding: 10px 25px;
+  background: linear-gradient(45deg, #ff69b4, #ff1493);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  font-size: 1em;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 10;
+  text-decoration: none;
+  box-shadow: 0 4px 15px rgba(255, 105, 180, 0.4);
+  transition: all 0.3s ease;
+  text-align: center;
+  min-width: 150px;
+}
+
+.boton-siguiente:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(255, 105, 180, 0.6);
+  background: linear-gradient(45deg, #ff1493, #ff69b4);
+}
+
+/* --- CONTENEDOR PRINCIPAL --- */
+.contenedor-principal {
+  position: relative;
+  min-height: 100vh;
+  padding: 100px 20px 120px;
+  box-sizing: border-box;
+  z-index: 2;
+}
+
+/* --- TEXTO CONTENIDO --- */
+.texto-contenido {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 30px;
+  background-color: rgba(0, 0, 0, 0.7);
+  border-radius: 20px;
+  color: white;
+  font-family: 'Arial', sans-serif;
+  line-height: 1.8;
+  font-size: 1.1em;
+  text-align: left;
+  box-shadow: 0 0 20px rgba(255, 105, 180, 0.3);
+  max-height: 60vh;
+  overflow-y: auto;
+  margin-bottom: 30px;
+}
+
+.texto-contenido p {
+  margin-bottom: 20px;
+}
+
+/* --- CONTENEDOR BOTÓN --- */
+.contenedor-boton {
+  text-align: center;
+  margin-top: 30px;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+  .texto-contenido {
+    padding: 20px;
+    font-size: 1em;
+    max-height: 50vh;
+  }
+  
+  .contenedor-principal {
+    padding: 80px 15px 100px;
+  }
+  .texto-corazon, .texto-corazon-cambia {
+    font-size: 1.5em;
+  }
+  
+  .carrusel-imagenes-izquierda,
+  .carrusel-imagenes-derecha {
+    width: 250px;
+    height: 170px;
+  }
+  
+  .imagen-fija-izquierda,
+  .imagen-fija-derecha {
+    width: 120px;
+  }
+}
+
+@media (max-width: 480px) {
+  .texto-corazon, .texto-corazon-cambia {
+    font-size: 1.2em;
+  }
+  
+  .carrusel-imagenes-izquierda,
+  .carrusel-imagenes-derecha {
+    width: 200px;
+    height: 140px;
+  }
+  
+  .imagen-fija-izquierda,
+  .imagen-fija-derecha {
+    width: 100px;
+  }
+  
+  .boton-inicio,
+  .boton-inicio-abajo,
+  .boton-siguiente {
+    padding: 8px 20px;
+    font-size: 0.9em;
+    min-width: 130px;
+  }
+}
